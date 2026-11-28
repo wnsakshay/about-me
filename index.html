@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Akshay Surve - Software Developer and QA Automation Engineer Portfolio">
+<title>Akshay Surve | Developer & QA Engineer</title>
+
+<style>
+:root {
+  --bg: #0b1120;
+  --surface: #131e31;
+  --text: #e8eef8;
+  --muted: #a4b1c5;
+  --accent: #55b9f3;
+  --border: #26354b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,17,32,.95);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo { font-size: 21px; font-weight: bold; }
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+  min-height: 530px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+h1 span { color: var(--accent); }
+
+.hero h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  color: #c3d0e3;
+  font-weight: 500;
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  margin: 20px 0 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #07111f;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+section { padding: 75px 0; }
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-title span { color: var(--accent); }
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 30px;
+  max-width: 700px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.about-grid, .skill-grid, .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.stat span { color: var(--muted); font-size: 13px; }
+
+.skill-card h3, .card h3 { margin-bottom: 12px; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tag {
+  background: #202f47;
+  color: #c7d8ed;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.timeline {
+  border-left: 2px solid var(--accent);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline-item p, .card p { color: var(--muted); }
+
+.project-card { min-height: 160px; }
+
+.contact-box {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact-box p { color: var(--muted); margin: 15px 0 25px; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+@media(max-width: 700px) {
+  nav { flex-direction: column; padding: 15px 0; }
+  .nav-links { justify-content: center; gap: 13px; }
+  .about-grid, .skill-grid, .project-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 450px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">AKSHAY<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero container" id="home">
+  <div class="eyebrow">SOFTWARE DEVELOPMENT | QUALITY ENGINEERING</div>
+  <h1>Hi, I'm <span>Akshay Surve.</span></h1>
+  <h2>Software Developer & QA Automation Engineer</h2>
+  <p>
+    MCA graduate with 7+ years of development experience
+    and 5+ years of testing experience. Passionate about
+    building applications, automating workflows, and
+    delivering high-quality software solutions.
+  </p>
+  <div>
+    <a href="#contact" class="btn">Contact Me</a>
+    <a href="#about" class="btn btn-outline">Explore My Profile</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="section-intro">
+      A technology professional combining development
+      knowledge, testing expertise, and problem-solving skills.
+    </p>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3>My Professional Journey</h3>
+        <p>
+          I have worked across BFS and SNL domains, gaining
+          experience in software development and quality
+          assurance. My technical background allows me to
+          understand applications from both development
+          and testing perspectives.
+        </p>
+        <br>
+        <p>
+          I enjoy creating practical solutions, automating
+          repetitive tasks, improving application quality,
+          and continuously exploring new technologies.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <strong>7+</strong>
+          <span>Years Development Experience</span>
+        </div>
+        <div class="card stat">
+          <strong>5+</strong>
+          <span>Years Testing Experience</span>
+        </div>
+        <div class="card stat">
+          <strong>MCA</strong>
+          <span>Postgraduate Education</span>
+        </div>
+        <div class="card stat">
+          <strong>2</strong>
+          <span>Business Domains</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <p class="section-intro">
+      Technologies and tools I have worked with.
+    </p>
+
+    <div class="skill-grid">
+      <div class="card skill-card">
+        <h3>Programming & Development</h3>
+        <div class="tags">
+          <span class="tag">C# .NET</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Testing & Automation</h3>
+        <div class="tags">
+          <span class="tag">Selenium</span>
+          <span class="tag">Software Testing</span>
+          <span class="tag">Test Automation</span>
+          <span class="tag">Quality Assurance</span>
+        </div>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Productivity & Automation</h3>
+        <div class="tags">
+          <span class="tag">Excel Macros</span>
+          <span class="tag">VBA</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Process Automation</span>
+        </div>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Domain Experience</h3>
+        <div class="tags">
+          <span class="tag">BFS</span>
+          <span class="tag">SNL</span>
+          <span class="tag">Software Development</span>
+          <span class="tag">Software Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Professional <span>Experience</span></h2>
+    <p class="section-intro">
+      My experience across development and testing.
+    </p>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Software Development</h3>
+          <p>7+ Years of Experience</p>
+          <p>
+            Experience working with C# .NET, Python, Java,
+            JavaScript, Google Apps Script, Excel Macros,
+            HTML, and CSS.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Software Testing & Automation</h3>
+          <p>5+ Years of Experience</p>
+          <p>
+            Experience in software testing, Selenium
+            automation, application quality, and testing
+            processes.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Domain Exposure</h3>
+          <p>BFS and SNL</p>
+          <p>
+            Experience working on applications and business
+            requirements in these domains.
+          </p>
+        </div>
+      </div>
+      <p><small>Note: Add employer names, roles, and employment dates here.</small></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <p class="section-intro">
+      A selection of my development and automation work.
+      Replace these sample descriptions with your actual projects.
+    </p>
+
+    <div class="project-grid">
+      <div class="card project-card">
+        <h3>Application Development</h3>
+        <p>
+          Add details about applications developed using
+          C# .NET, Java, or Python.
+        </p>
+      </div>
+
+      <div class="card project-card">
+        <h3>Test Automation</h3>
+        <p>
+          Showcase Selenium automation frameworks,
+          test scripts, and testing improvements.
+        </p>
+      </div>
+
+      <div class="card project-card">
+        <h3>Excel Automation</h3>
+        <p>
+          Showcase Excel Macros and VBA solutions that
+          automate repetitive business activities.
+        </p>
+      </div>
+
+      <div class="card project-card">
+        <h3>Google Apps Script</h3>
+        <p>
+          Add details about Google Workspace integrations,
+          scripts, and workflow automation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">My <span>Education</span></h2>
+    <div class="card">
+      <h3>Master of Computer Applications (MCA)</h3>
+      <p>Add your university, college, and graduation year.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-box">
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p>
+      Interested in discussing technology, software
+      development, automation, or professional opportunities?
+      Feel free to connect with me.
+    </p>
+
+    <!-- Replace with your actual contact details -->
+    <a href="mailto:YOUR_EMAIL@example.com" class="btn">Email Me</a>
+    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"
+       target="_blank" rel="noopener" class="btn btn-outline">
+       LinkedIn
+    </a>
+    <a href="https://github.com/YOUR-GITHUB"
+       target="_blank" rel="noopener" class="btn btn-outline">
+       GitHub
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Akshay Surve.
+  Designed and developed with passion.
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
